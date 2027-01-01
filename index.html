@@ -1448,5 +1448,15 @@ go.addEventListener('click',async()=>{
   },400);
 });
 port.addEventListener('change',check);
+const fit=()=>{if(done)return;
+  const v=window.visualViewport,W=v?v.width:innerWidth,H=v?v.height:innerHeight,w=Math.min(W,H*16/9)*(touch?.92:1),h=w*9/16;
+  Object.assign(vid.style,{right:'auto',bottom:'auto',width:w+'px',height:h+'px',left:((v?v.offsetLeft:0)+(W-w)/2)+'px',top:((v?v.offsetTop:0)+(H-h)/2)+'px'});
+};
+const refit=()=>{fit();setTimeout(fit,300);setTimeout(fit,1000)};
+['resize','orientationchange'].forEach(t=>addEventListener(t,refit));
+['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,refit));
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+vid.addEventListener('playing',refit);
+refit();
 })();
 </script>
